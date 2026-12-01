@@ -174,7 +174,7 @@ html.nw-page-leave main {
 }
 .nw-reviews[data-nw-paused="true"] .nw-review-rail,
 .nw-reviews[data-nw-hidden="true"] .nw-review-rail,
-.nw-reviews .review-track:focus-within .nw-review-rail {
+.nw-reviews .review-track:focus-visible .nw-review-rail {
   animation-play-state: paused;
 }
 .nw-reviews[data-nw-reduced="true"] .nw-review-rail {
@@ -270,3 +270,39 @@ body #menu-categories.menu-categories {
   scroll-margin-top: var(--nw-category-height) !important;
 }
 /* NW-STICKY-END */
+
+
+/* NW-REVIEWS-SMOOTH-V1 */
+.reviews.nw-reviews .nw-review-toggle {
+  display: none !important;
+}
+
+.reviews.nw-reviews .nw-review-rail {
+  animation-duration: var(--nw-review-duration, 60s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.reviews.nw-reviews .review-track {
+  scroll-behavior: auto;
+}
+
+.reviews.nw-reviews[data-nw-paused="true"] .nw-review-rail,
+.reviews.nw-reviews[data-nw-hidden="true"] .nw-review-rail,
+.reviews.nw-reviews .review-track:focus-visible .nw-review-rail {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .reviews.nw-reviews .review-track:hover .nw-review-rail {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews.nw-reviews .nw-review-rail {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+/* END NW-REVIEWS-SMOOTH-V1 */

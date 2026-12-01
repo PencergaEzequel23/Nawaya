@@ -219,49 +219,47 @@
     'Customer reviews. Focus or hover to pause; scroll to read.'
   );
 
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'nw-review-toggle';
-  toggle.setAttribute('aria-controls', track.id);
-
-  let paused = reduced.matches;
-  let allowMotion = false;
+  // NW-REVIEWS-SMOOTH-V1
+  // Desktop: hover or keyboard focus pauses.
+  // Touch: pause while interacting, then resume.
+  let touching = false;
+  let resumeTimer;
 
   function state() {
-    section.dataset.nwPaused = String(paused);
-
-    section.dataset.nwReduced = String(
-      reduced.matches && !allowMotion
-    );
-
-    toggle.textContent = paused
-      ? 'Play reviews'
-      : 'Pause reviews';
-
-    toggle.setAttribute('aria-pressed', String(paused));
+    section.dataset.nwPaused = String(touching);
+    section.dataset.nwReduced = String(reduced.matches);
   }
 
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    if (!paused) allowMotion = true;
-    state();
-  });
+  function releaseTouch() {
+    clearTimeout(resumeTimer);
 
-  section.append(toggle);
+    resumeTimer = setTimeout(() => {
+      touching = false;
+      state();
+    }, 1800);
+  }
 
   track.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'touch') {
-      paused = true;
-      state();
-    }
-  });
+    if (event.pointerType === 'mouse') return;
 
-  change(reduced, () => {
-    allowMotion = false;
-    paused = reduced.matches;
+    clearTimeout(resumeTimer);
+    touching = true;
     state();
   });
 
+  window.addEventListener('pointerup', releaseTouch);
+  window.addEventListener('pointercancel', releaseTouch);
+  window.addEventListener('blur', releaseTouch);
+
+  change(reduced, () => {
+    touching = false;
+    state();
+  });
+
+  track.setAttribute(
+    'aria-label',
+    'Customer reviews. Hover or focus to pause; scroll to read.'
+  );
   function visibility() {
     section.dataset.nwHidden = String(document.hidden);
   }
@@ -270,16 +268,27 @@
   visibility();
 
   function measure() {
-    const last = cards[Math.min(4, cards.length - 1)];
+    // Loop through every original review before repeating.
+    const firstCopy = rail.children[cards.length];
 
-    const distance = Math.max(
-      1,
-      last.offsetLeft - cards[0].offsetLeft - 2
-    );
+    if (!firstCopy) return;
+
+    const distance =
+      firstCopy.offsetLeft - cards[0].offsetLeft;
+
+    if (distance <= 0) return;
+
+    // Lower = slower. Try 32 for slower or 55 for faster.
+    const pixelsPerSecond = 44;
 
     rail.style.setProperty(
       '--nw-review-shift',
       distance + 'px'
+    );
+
+    rail.style.setProperty(
+      '--nw-review-duration',
+      (distance / pixelsPerSecond) + 's'
     );
   }
 
