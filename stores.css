@@ -330,3 +330,25 @@
 .stores-hero::before {
   background: none;
 }
+
+
+/* NW-STORES-STICKY-MAP-V1 */
+/* Two-column layout only; mobile remains unchanged. */
+@media (min-width: 761px) {
+  .stores-page .stores-map-panel {
+    position: sticky;
+    top: calc(var(--nw-header-height, 97px) + 20px);
+    align-self: start;
+    margin: 0;
+  }
+
+  .stores-page .stores-map-panel img {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - var(--nw-header-height, 97px) - 40px);
+    max-height: calc(100dvh - var(--nw-header-height, 97px) - 40px);
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+/* END NW-STORES-STICKY-MAP-V1 */
