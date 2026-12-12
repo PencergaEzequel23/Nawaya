@@ -18,7 +18,7 @@
     },
     {
       id: "iced-coffee",
-      title: "Iced Coffee",
+      title: "Coffee",
       items: [
         ["cloudy", "Cloudy Mocha", "Sweet chocolatey coffee"],
         ["pumpkin", "Pumpkin Spice", "Coffee with the flavors of pumpkin spice"],
@@ -28,7 +28,7 @@
     },
     {
       id: "non-coffee",
-      title: "Non - Coffee",
+      title: "Non-Coffee",
       items: [
         ["strawberry-milk", "Strawberry Milk", "Balanced of sweet, creamy, strawberry milk"],
         ["matcha", "Matcha Serenity Latte", "Blend of earthy, sweet, and savory flavor"],
@@ -435,12 +435,7 @@
      FEATURED CAROUSEL
   ======================================== */
 
-  const featured = [
-    "sunset",
-    "moonlight",
-    "dreamy",
-    "spanish"
-  ];
+  const featured = ["lychee", "sunset", "matcha"];
 
   let slide = 0;
   let suppressClick = false;
